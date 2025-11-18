@@ -6,7 +6,7 @@
     <title>AgroVacina - Rastreabilidade e Vacinação Digital</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Variáveis CSS e Reset */
+        /* ===== VARIÁVEIS E RESET ===== */
         :root {
             --primary-color: #2e7d32;
             --primary-dark: #1b5e20;
@@ -108,7 +108,7 @@
             background-color: #e68900;
         }
 
-        /* Header e Navegação */
+        /* ===== HEADER ===== */
         header {
             background-color: var(--white);
             box-shadow: var(--shadow);
@@ -166,7 +166,7 @@
             transition: var(--transition);
         }
 
-        /* Hero Section */
+        /* ===== HERO SECTION ===== */
         .hero {
             padding: 150px 0 100px;
             background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
@@ -194,7 +194,7 @@
             gap: 20px;
         }
 
-        /* Problema Section */
+        /* ===== PROBLEMA SECTION ===== */
         .problema {
             background-color: var(--background-light);
         }
@@ -240,7 +240,7 @@
             margin: 0 auto;
         }
 
-        /* Solução Section */
+        /* ===== SOLUÇÃO SECTION ===== */
         .beneficios-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -267,7 +267,7 @@
             margin-bottom: 20px;
         }
 
-        /* Planos Section */
+        /* ===== PLANOS SECTION ===== */
         .planos {
             background-color: var(--background-light);
         }
@@ -355,7 +355,24 @@
             color: var(--text-light);
         }
 
-        /* Mercado Section */
+        .planos-vantagens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .vantagem-item {
+            text-align: center;
+        }
+
+        .vantagem-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* ===== MERCADO SECTION ===== */
         .mercado-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -400,9 +417,31 @@
             color: var(--primary-color);
         }
 
-        /* Validações Section */
+        /* ===== VALIDAÇÕES SECTION ===== */
         .validacoes {
             background-color: var(--background-light);
+        }
+
+        .filtros-depoimentos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filtro-btn {
+            padding: 8px 16px;
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filtro-btn.active, .filtro-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
         }
 
         .depoimentos-container {
@@ -418,12 +457,24 @@
             border-radius: 8px;
             box-shadow: var(--shadow);
             position: relative;
+            transition: var(--transition);
+        }
+
+        .depoimento-card:hover {
+            transform: translateY(-5px);
         }
 
         .depoimento-cliente {
             font-weight: 700;
             margin-bottom: 10px;
             color: var(--primary-dark);
+        }
+
+        .depoimento-role {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
         }
 
         .depoimento-texto {
@@ -453,10 +504,10 @@
             color: var(--text-light);
         }
 
-        /* Equipe Section */
+        /* ===== EQUIPE SECTION ===== */
         .equipe-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
@@ -480,6 +531,8 @@
             align-items: center;
             justify-content: center;
             color: var(--text-light);
+            background-size: cover;
+            background-position: center;
         }
 
         .membro-info {
@@ -503,28 +556,132 @@
             font-size: 0.9rem;
         }
 
-        /* Contato Section */
+        /* ===== CONTATO SECTION ===== */
         .contato {
-            background-color: var(--primary-dark);
-            color: var(--white);
+            background-color: var(--background-light);
+        }
+
+        .contato-descricao {
             text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            color: var(--text-light);
+            font-size: 1.1rem;
         }
 
         .contato-container {
-            max-width: 600px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
         .contato-info {
-            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
         }
 
-        .contato-detalhe {
+        .contato-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contato-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-top: 5px;
+        }
+
+        .contato-item h3 {
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+
+        .contato-item p {
+            color: var(--text-light);
+        }
+
+        .redes-sociais h3 {
             margin-bottom: 15px;
-            font-size: 1.1rem;
+            color: var(--primary-dark);
         }
 
-        /* Footer */
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .contato-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .contato-form h3 {
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-enviar {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* ===== FOOTER ===== */
         footer {
             background-color: #1a1a1a;
             color: var(--white);
@@ -569,7 +726,7 @@
             font-size: 0.9rem;
         }
 
-        /* Responsividade */
+        /* ===== RESPONSIVIDADE ===== */
         @media screen and (max-width: 768px) {
             .section {
                 padding: 60px 0;
@@ -620,11 +777,20 @@
             .plano-popular {
                 transform: scale(1);
             }
+
+            .contato-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .contato-form {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Header e Navegação -->
+    <!-- Header -->
     <header>
         <div class="container">
             <nav class="navbar">
@@ -795,20 +961,20 @@
                 </div>
             </div>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 50px;">
-                <div style="text-align: center;">
-                    <i class="fas fa-arrows-alt-h" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
-                    <h4 style="margin-bottom: 10px;">Flexibilidade</h4>
+            <div class="planos-vantagens">
+                <div class="vantagem-item">
+                    <i class="fas fa-arrows-alt-h vantagem-icon"></i>
+                    <h4>Flexibilidade</h4>
                     <p style="color: var(--text-light);">Altere seu plano conforme seu rebanho cresce</p>
                 </div>
-                <div style="text-align: center;">
-                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
-                    <h4 style="margin-bottom: 10px;">Segurança</h4>
+                <div class="vantagem-item">
+                    <i class="fas fa-shield-alt vantagem-icon"></i>
+                    <h4>Segurança</h4>
                     <p style="color: var(--text-light);">Seus dados protegidos com criptografia de ponta</p>
                 </div>
-                <div style="text-align: center;">
-                    <i class="fas fa-times-circle" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
-                    <h4 style="margin-bottom: 10px;">Sem Fidelidade</h4>
+                <div class="vantagem-item">
+                    <i class="fas fa-times-circle vantagem-icon"></i>
+                    <h4>Sem Fidelidade</h4>
                     <p style="color: var(--text-light);">Cancele quando quiser sem multas</p>
                 </div>
             </div>
@@ -875,505 +1041,6 @@
                 <div class="diferencial-item">
                     <i class="fas fa-user-md diferencial-icon"></i>
                     <span>Suporte técnico especializado em medicina veterinária</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Validações Section -->
-    <section id="validacoes" class="section validacoes">
-        <div class="container">
-            <h2 class="section-title">O Que Dizem Nossos Clientes</h2>
-            
-            <div class="depoimentos-container">
-                <div class="depoimento-card">
-                    <div class="depoimento-cliente">Paulo - Pequeno produtor (MA)</div>
-                    <div class="depoimento-texto">"Top demais esse AgroVacina, nunca vi nada assim aqui no campo. Agora sei certinho o dia das vacinas, não vou mais perder bicho por esquecimento."</div>
-                </div>
-                <div class="depoimento-card">
-                    <div class="depoimento-cliente">Sebastião - Médio produtor (PI)</div>
-                    <div class="depoimento-texto">"Gostei demais do aplicativo, fácil de mexer, nem precisei pedir ajuda. Já cadastrei minhas vacas e quero cadastrar os cavalos também."</div>
-                </div>
-                <div class="depoimento-card">
-                    <div class="depoimento-cliente">Raimunda - Pequena criadora (MA)</div>
-                    <div class="depoimento-texto">"Antes eu anotava tudo em caderno que sempre molhava ou perdia. Agora fica tudo salvo no celular, muito mais seguro."</div>
-                </div>
-                <div class="depoimento-card">
-                    <div class="depoimento-cliente">José - Grande produtor (GO)</div>
-                    <div class="depoimento-texto">"O que achei mais importante é que, com o chip e a carteira digital, eu vou poder comprovar as vacinas e vender meus animais com mais confiança."</div>
-                </div>
-            </div>
-            
-            <h3 style="text-align: center; margin: 50px 0 30px; color: var(--primary-dark);">Resultados Mensuráveis</h3>
-            <div class="resultados-container">
-                <div class="resultado-card">
-                    <div class="resultado-porcentagem">95%</div>
-                    <div class="resultado-descricao">Controle vacinal</div>
-                </div>
-                <div class="resultado-card">
-                    <div class="resultado-porcentagem">40%</div>
-                    <div class="resultado-descricao">Redução de perdas</div>
-                </div>
-                <div class="resultado-card">
-                    <div class="resultado-porcentagem">70%</div>
-                    <div class="resultado-descricao">Economia de tempo</div>
-                </div>
-                <div class="resultado-card">
-                    <div class="resultado-porcentagem">100%</div>
-                    <div class="resultado-descricao">Rastreabilidade</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Equipe Section -->
- <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroVacina - Rastreabilidade e Vacinação Digital</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #2e7d32;
-            --primary-dark: #1b5e20;
-            --primary-light: #4caf50;
-            --secondary-color: #ff9800;
-            --text-dark: #333;
-            --text-light: #666;
-            --background-light: #f9f9f9;
-            --white: #ffffff;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: var(--white);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-            font-size: 2.5rem;
-            color: var(--primary-dark);
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background-color: var(--secondary-color);
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: var(--primary-color);
-            color: var(--white);
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            text-align: center;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
-        }
-
-        /* Header */
-        header {
-            background-color: var(--white);
-            box-shadow: var(--shadow);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-
-        .logo span {
-            color: var(--secondary-color);
-        }
-
-        .nav-menu {
-            display: flex;
-        }
-
-        .nav-item {
-            margin-left: 30px;
-        }
-
-        .nav-link {
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .nav-link:hover {
-            color: var(--primary-color);
-        }
-
-        .hamburger {
-            display: none;
-            cursor: pointer;
-        }
-
-        .bar {
-            display: block;
-            width: 25px;
-            height: 3px;
-            margin: 5px auto;
-            background-color: var(--text-dark);
-            transition: var(--transition);
-        }
-
-        /* Equipe Section */
-        .equipe-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .membro-card {
-            background-color: var(--white);
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            text-align: center;
-            transition: var(--transition);
-        }
-
-        .membro-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .membro-img {
-            height: 200px;
-            background-color: #e0e0e0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-light);
-            background-size: cover;
-            background-position: center;
-        }
-
-        .membro-info {
-            padding: 20px;
-        }
-
-        .membro-nome {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-            color: var(--primary-dark);
-        }
-
-        .membro-cargo {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .membro-descricao {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        /* Validações Section */
-        .validacoes {
-            background-color: var(--background-light);
-        }
-
-        .filtros-depoimentos {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 40px;
-        }
-
-        .filtro-btn {
-            padding: 8px 16px;
-            background-color: var(--white);
-            border: 1px solid #ddd;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .filtro-btn.active, .filtro-btn:hover {
-            background-color: var(--primary-color);
-            color: var(--white);
-        }
-
-        .depoimentos-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .depoimento-card {
-            background-color: var(--white);
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-            position: relative;
-            transition: var(--transition);
-        }
-
-        .depoimento-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .depoimento-cliente {
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: var(--primary-dark);
-        }
-
-        .depoimento-role {
-            font-size: 0.9rem;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .depoimento-texto {
-            font-style: italic;
-            color: var(--text-light);
-        }
-
-        /* Footer */
-        footer {
-            background-color: #1a1a1a;
-            color: var(--white);
-            padding: 50px 0 20px;
-        }
-
-        .footer-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--white);
-        }
-
-        .footer-links h3 {
-            margin-bottom: 20px;
-            font-size: 1.2rem;
-        }
-
-        .footer-link {
-            display: block;
-            margin-bottom: 10px;
-            color: #ccc;
-            transition: var(--transition);
-        }
-
-        .footer-link:hover {
-            color: var(--white);
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #444;
-            color: #ccc;
-            font-size: 0.9rem;
-        }
-
-        /* Responsividade */
-        @media screen and (max-width: 768px) {
-            .section {
-                padding: 60px 0;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .hamburger {
-                display: block;
-            }
-
-            .nav-menu {
-                position: fixed;
-                left: -100%;
-                top: 70px;
-                flex-direction: column;
-                background-color: var(--white);
-                width: 100%;
-                text-align: center;
-                transition: var(--transition);
-                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
-                z-index: 999;
-            }
-
-            .nav-menu.active {
-                left: 0;
-            }
-
-            .nav-item {
-                margin: 15px 0;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Header e Navegação -->
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <a href="#" class="logo">Agro<span>Vacina</span></a>
-                <ul class="nav-menu">
-                    <li class="nav-item"><a href="#inicio" class="nav-link">Início</a></li>
-                    <li class="nav-item"><a href="#problema" class="nav-link">Problema</a></li>
-                    <li class="nav-item"><a href="#solucao" class="nav-link">Solução</a></li>
-                    <li class="nav-item"><a href="#planos" class="nav-link">Planos</a></li>
-                    <li class="nav-item"><a href="#equipe" class="nav-link">Equipe</a></li>
-                    <li class="nav-item"><a href="#validacoes" class="nav-link">Depoimentos</a></li>
-                    <li class="nav-item"><a href="#contato" class="nav-link">Contato</a></li>
-                </ul>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Equipe Section -->
-    <section id="equipe" class="section">
-        <div class="container">
-            <h2 class="section-title">Conheça Nossa Equipe de Especialistas</h2>
-            
-            <div class="equipe-container">
-                <div class="membro-card">
-                    <div class="membro-img" style="background-color: #4caf50;">
-                        <i class="fas fa-user-tie" style="font-size: 3rem; color: white;"></i>
-                    </div>
-                    <div class="membro-info">
-                        <h3 class="membro-nome">Ester Miriã de Sousa Freire</h3>
-                        <div class="membro-cargo">Cientista da Computação / CEO</div>
-                        <p class="membro-descricao">15 anos de experiência em tecnologia aplicada ao agronegócio</p>
-                    </div>
-                </div>
-                
-                <div class="membro-card">
-                    <div class="membro-img" style="background-color: #2196f3;">
-                        <i class="fas fa-user-md" style="font-size: 3rem; color: white;"></i>
-                    </div>
-                    <div class="membro-info">
-                        <h3 class="membro-nome">Amanda Liz</h3>
-                        <div class="membro-cargo">Médica Veterinária</div>
-                        <p class="membro-descricao">Especialista em sanidade animal e bem-estar do rebanho</p>
-                    </div>
-                </div>
-                
-                <div class="membro-card">
-                    <div class="membro-img" style="background-color: #ff9800;">
-                        <i class="fas fa-palette" style="font-size: 3rem; color: white;"></i>
-                    </div>
-                    <div class="membro-info">
-                        <h3 class="membro-nome">Juan Cortez</h3>
-                        <div class="membro-cargo">UI/UX Designer</div>
-                        <p class="membro-descricao">Designer focado em experiências intuitivas para o usuário rural</p>
-                    </div>
-                </div>
-                
-                <div class="membro-card">
-                    <div class="membro-img" style="background-color: #9c27b0;">
-                        <i class="fas fa-code" style="font-size: 3rem; color: white;"></i>
-                    </div>
-                    <div class="membro-info">
-                        <h3 class="membro-nome">Pedro Queiroz</h3>
-                        <div class="membro-cargo">Front-end Developer</div>
-                        <p class="membro-descricao">Desenvolvedor especializado em aplicações móveis para o campo</p>
-                    </div>
-                </div>
-                
-                <div class="membro-card">
-                    <div class="membro-img" style="background-color: #607d8b;">
-                        <i class="fas fa-server" style="font-size: 3rem; color: white;"></i>
-                    </div>
-                    <div class="membro-info">
-                        <h3 class="membro-nome">Ana Beatriz</h3>
-                        <div class="membro-cargo">Back-end Engineer</div>
-                        <p class="membro-descricao">Engenheira de software com foco em sistemas de grande escala</p>
-                    </div>
-                </div>
-                
-                <div class="membro-card">
-                    <div class="membro-img" style="background-color: #795548;">
-                        <i class="fas fa-dna" style="font-size: 3rem; color: white;"></i>
-                    </div>
-                    <div class="membro-info">
-                        <h3 class="membro-nome">Daniel Duarte</h3>
-                        <div class="membro-cargo">Doutor em Biotecnologia</div>
-                        <p class="membro-descricao">Pesquisador com expertise em inovações para saúde animal</p>
-                    </div>
                 </div>
             </div>
         </div>
@@ -1452,6 +1119,165 @@
                     <div class="depoimento-texto">"Eu já cadastrei meu rebanho e vi as estatísticas da região. Isso dá até mais segurança na hora de conversar com o veterinário e planejar as próximas vacinas."</div>
                 </div>
             </div>
+            
+            <h3 style="text-align: center; margin: 50px 0 30px; color: var(--primary-dark);">Resultados Mensuráveis</h3>
+            <div class="resultados-container">
+                <div class="resultado-card">
+                    <div class="resultado-porcentagem">95%</div>
+                    <div class="resultado-descricao">Controle vacinal</div>
+                </div>
+                <div class="resultado-card">
+                    <div class="resultado-porcentagem">40%</div>
+                    <div class="resultado-descricao">Redução de perdas</div>
+                </div>
+                <div class="resultado-card">
+                    <div class="resultado-porcentagem">70%</div>
+                    <div class="resultado-descricao">Economia de tempo</div>
+                </div>
+                <div class="resultado-card">
+                    <div class="resultado-porcentagem">100%</div>
+                    <div class="resultado-descricao">Rastreabilidade</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipe Section -->
+    <section id="equipe" class="section">
+        <div class="container">
+            <h2 class="section-title">Conheça Nossa Equipe de Especialistas</h2>
+            
+            <div class="equipe-container">
+                <div class="membro-card">
+                    <div class="membro-img" style="background-color: #4caf50;">
+                        <i class="fas fa-user-tie" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="membro-info">
+                        <h3 class="membro-nome">Ester Miriã de Sousa Freire</h3>
+                        <div class="membro-cargo">Cientista da Computação / CEO</div>
+                        <p class="membro-descricao">15 anos de experiência em tecnologia aplicada ao agronegócio</p>
+                    </div>
+                </div>
+                
+                <div class="membro-card">
+                    <div class="membro-img" style="background-color: #2196f3;">
+                        <i class="fas fa-user-md" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="membro-info">
+                        <h3 class="membro-nome">Amanda Liz</h3>
+                        <div class="membro-cargo">Médica Veterinária</div>
+                        <p class="membro-descricao">Especialista em sanidade animal e bem-estar do rebanho</p>
+                    </div>
+                </div>
+                
+                <div class="membro-card">
+                    <div class="membro-img" style="background-color: #ff9800;">
+                        <i class="fas fa-palette" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="membro-info">
+                        <h3 class="membro-nome">Juan Cortez</h3>
+                        <div class="membro-cargo">UI/UX Designer</div>
+                        <p class="membro-descricao">Designer focado em experiências intuitivas para o usuário rural</p>
+                    </div>
+                </div>
+                
+                <div class="membro-card">
+                    <div class="membro-img" style="background-color: #9c27b0;">
+                        <i class="fas fa-code" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="membro-info">
+                        <h3 class="membro-nome">Pedro Queiroz</h3>
+                        <div class="membro-cargo">Front-end Developer</div>
+                        <p class="membro-descricao">Desenvolvedor especializado em aplicações móveis para o campo</p>
+                    </div>
+                </div>
+                
+                <div class="membro-card">
+                    <div class="membro-img" style="background-color: #607d8b;">
+                        <i class="fas fa-server" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="membro-info">
+                        <h3 class="membro-nome">Ana Beatriz</h3>
+                        <div class="membro-cargo">Back-end Engineer</div>
+                        <p class="membro-descricao">Engenheira de software com foco em sistemas de grande escala</p>
+                    </div>
+                </div>
+                
+                <div class="membro-card">
+                    <div class="membro-img" style="background-color: #795548;">
+                        <i class="fas fa-dna" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="membro-info">
+                        <h3 class="membro-nome">Daniel Duarte</h3>
+                        <div class="membro-cargo">Doutor em Biotecnologia</div>
+                        <p class="membro-descricao">Pesquisador com expertise em inovações para saúde animal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="section contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <p class="contato-descricao">Tem dúvidas ou quer saber mais sobre nossa solução? Fale conosco!</p>
+            
+            <div class="contato-container">
+                <div class="contato-info">
+                    <div class="contato-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Telefone</h3>
+                            <p>(99) 99482-2589</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contato-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>E-mail</h3>
+                            <p>agrovacina@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contato-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Localização</h3>
+                            <p>Maranhão, Brasil</p>
+                        </div>
+                    </div>
+                    
+                    <div class="redes-sociais">
+                        <h3>Siga-nos</h3>
+                        <div class="social-icons">
+                            <a href="https://www.instagram.com/agrovacina/" class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contato-form">
+                    <h3>Envie uma mensagem</h3>
+                    <form id="form-contato">
+                        <div class="form-group">
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Seu e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="telefone" name="telefone" placeholder="Seu telefone">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="mensagem" name="mensagem" placeholder="Sua mensagem" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-enviar">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1481,8 +1307,8 @@
                 
                 <div>
                     <h3>Contato</h3>
-                    <p style="color: #ccc; margin-bottom: 10px;"> (99) 99159-4719</p>
-                    <p style="color: #ccc;"> contato@agrovacina.com</p>
+                    <p style="color: #ccc; margin-bottom: 10px;"> (99) 99482-2589</p>
+                    <p style="color: #ccc;"> agrovacina@gmail.com</p>
                 </div>
             </div>
             
@@ -1530,6 +1356,17 @@
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
         }));
+
+        // Validação do formulário de contato
+        document.getElementById('form-contato').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aqui você pode adicionar a lógica para enviar o formulário
+            // Por exemplo, usando Fetch API para enviar para um backend
+            
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            this.reset();
+        });
     </script>
 </body>
 </html>
